@@ -2,7 +2,7 @@
 
 목표: Python과 Webots가 이 폴더에서 동작하고, 비공개 GitHub 저장소에 첫 커밋이 올라간 상태를 만든다.
 
-> 명령어는 Windows PowerShell 기준이다. 모든 명령은 `patrol-robot` 폴더에서 실행한다.
+> 명령어는 Windows PowerShell 기준이다. 0-2단계에서 저장소를 내려받은 뒤에는 모든 명령을 `patrol-robot` 폴더에서 실행한다.
 
 ---
 
@@ -21,22 +21,35 @@
 
 ---
 
-## 0-2. 폴더 구조와 가상환경 만들기 (필수)
+## 0-2. 내 저장소 만들고 내려받기, 가상환경 만들기 (필수)
+
+**먼저 할 일:** GitHub 계정을 만들고 이메일 인증까지 끝낸다.
 
 **할 일**
-- 아래 폴더를 만든다. 빈 폴더는 Git에 올라가지 않으므로 각 폴더에 빈 파일 `.gitkeep`을 넣는다.
-  - `worlds/`, `controllers/patrol_controller/`, `scripts/`, `models/`, `photos/`, `results/`, `week1/`~`week4/`
-- `.venv` 가상환경을 만들고 켠다.
+- 멘토가 알려 준 **시작용 저장소** 주소를 열고, **Use this template → Create a new repository**를 누른다.
+  - 저장소 이름: `patrol-robot`
+  - 공개 범위: **Private** (실습 사진과 코드가 올라가므로 반드시 비공개)
+- 커밋 작성자 정보를 한 번 설정한다.
+  - `git config --global user.name "GitHub 아이디"`
+  - `git config --global user.email "이메일"` (GitHub **Settings → Emails**의 `...@users.noreply.github.com` 주소를 쓰면 개인 이메일이 공개되지 않는다)
+- 작업할 위치(예: `문서` 폴더)에서 터미널을 열고 내 저장소를 내려받는다.
+  - `git clone https://github.com/내아이디/patrol-robot.git`
+  - 처음이라 GitHub 로그인 창이 뜨면 브라우저로 로그인한다.
+  - 경로에 한글이나 공백이 없는 위치를 권한다(0-4단계에서 문제가 생길 수 있다).
+- 내려받은 `patrol-robot` 폴더로 들어가(`cd patrol-robot`) `.venv` 가상환경을 만들고 켠다.
   - 만들기: `python -m venv .venv`
   - 켜기: `.\.venv\Scripts\Activate.ps1` (프롬프트 앞에 `(.venv)`가 붙으면 성공)
   - "스크립트를 실행할 수 없습니다" 오류가 나면 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`를 한 번 실행한다.
-- `requirements.txt`를 만든다: `ultralytics`, `opencv-python`, `numpy` (한 줄에 하나씩)
 - 가상환경을 켠 상태에서 `pip install -r requirements.txt`로 설치한다. PyTorch가 함께 설치되어 약 1GB, 몇 분 걸린다.
-- `.gitignore`를 만든다: `.venv/`, `*.pt`, `__pycache__/`, `*.mp4`, `results/**/*.jpg`
-  - `results/*.jpg`라고 쓰면 `results/week2/` 같은 하위 폴더의 이미지는 빠지지 않으므로 `**`를 쓴다.
+- **이미 들어 있는 파일을 열어 읽어 본다.** 직접 만들지 않았어도 왜 있는지는 알아야 한다.
+  - `requirements.txt`: 어떤 패키지가 적혀 있나? `import`할 때 이름과 같은가?
+  - `.gitignore`: `.venv/`와 `*.pt`는 왜 GitHub에 올리지 않을까? `results/*.jpg`가 아니라 `results/**/*.jpg`로 쓴 이유는?
+  - 폴더마다 있는 `.gitkeep`: 빈 파일인데 왜 있을까? (힌트: Git은 빈 폴더를 올리지 않는다)
 
 **완료 확인**
+- [ ] GitHub에 내 `patrol-robot` 저장소가 **Private**으로 만들어져 있다.
 - [ ] `.venv`가 활성화된 터미널에서 `python -c "import ultralytics, cv2, numpy; print('OK')"`가 `OK`를 출력한다.
+- [ ] `.gitignore`의 각 줄이 무엇을 빼는지 설명할 수 있다.
 
 ---
 
@@ -68,20 +81,17 @@ Webots 컨트롤러는 기본적으로 시스템 Python을 쓴다. 3주차에 �
 
 ---
 
-## 0-5. GitHub 비공개 저장소와 첫 커밋 (필수)
+## 0-5. 첫 커밋·push와 멘토 초대 (필수)
 
 **할 일**
-- 커밋 작성자 정보를 한 번 설정한다.
-  - `git config --global user.name "GitHub 아이디"`
-  - `git config --global user.email "이메일"` (GitHub **Settings → Emails**의 `...@users.noreply.github.com` 주소를 쓰면 개인 이메일이 공개되지 않는다)
-- 로컬 저장소를 만들고 첫 커밋을 한다: `git init -b main` → `git add .` → `git commit -m "0단계: 개발 환경 준비"`
-- GitHub 웹에서 **New repository** → **Private**으로 저장소를 만든다. README·.gitignore 추가는 체크하지 않는다(로컬 파일과 충돌한다).
-- 연결하고 올린다: `git remote add origin <저장소 주소>` → `git push -u origin main`
-  - 처음 push할 때 GitHub 로그인 창이 뜨면 브라우저로 로그인한다.
-- 멘토를 Collaborator로 초대한다(GitHub 웹 → 저장소 **Settings → Collaborators**).
+- 0-3단계에서 만든 `scripts/env_check.py`를 커밋하고 GitHub에 올린다. 내가 만든 첫 커밋이 된다.
+  - `git status`로 바뀐 파일을 확인한다. `.venv`가 목록에 없어야 한다(`.gitignore`가 빼 준다).
+  - `git add scripts/env_check.py` → `git commit -m "0-3단계: 환경 점검 스크립트 추가"` → `git push`
+- 멘토를 Collaborator로 초대한다(GitHub 웹 → 내 저장소 **Settings → Collaborators → Add people**, 멘토 아이디는 멘토가 알려 준다).
+- 앞으로 단계를 하나 끝낼 때마다 같은 방법(`add` → `commit` → `push`)으로 올린다.
 
 **완료 확인**
-- [ ] GitHub 저장소가 Private이고, 첫 커밋이 보인다.
+- [ ] GitHub 내 저장소에서 `env_check.py` 커밋이 보인다.
 - [ ] 멘토 초대를 보냈다.
 
 ---
