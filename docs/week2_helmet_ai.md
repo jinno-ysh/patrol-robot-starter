@@ -5,8 +5,16 @@ Physical AI 단계: **인지**(AI).
 
 ## 준비물
 
-- `models/helmet.pt`: 멘토가 안내하는 **공개 안전모 검출 모델** 가중치. 멘토가 준 링크에서 내려받아 이 이름으로 저장한다.
-  - **멘토 사전 확인:** 공개 안전모 모델 중에는 YOLOv5 형식이 많은데, 이 형식은 `ultralytics` 패키지의 `YOLO("helmet.pt")`로 열리지 않는다. 학생과 같은 `ultralytics` 버전에서 `YOLO("models/helmet.pt")`와 `model.names` 출력이 되는 모델(YOLOv8 이후 형식)인지 미리 확인하고 링크를 정한다. 모델 라이선스도 함께 확인한다. 모델 설명만 믿지 말고 **미착용 사진 몇 장을 직접 넣어** 잘 찾는지도 본다(미착용을 거의 못 찾는 모델도 있다).
+- `models/helmet.pt`: 이미 학습된 **공개 안전모 검출 모델** 가중치(약 22MB). 아래 주소에서 내려받아 이 이름으로 저장한다.
+  - 내려받기: [safetyvision-yolov8의 v2/best.pt](https://huggingface.co/ayushgupta7777/safetyvision-yolov8/resolve/56a71758b55f0e9f2b4b2d6b51a779a1f882da10/v2/best.pt) ([모델 설명](https://huggingface.co/ayushgupta7777/safetyvision-yolov8), 라이선스 AGPL-3.0)
+  - 받은 파일 `best.pt`의 이름을 `helmet.pt`로 바꿔 `models/` 폴더에 넣는다. 모델 파일은 Git에 올리지 않는다.
+  - `.pt` 파일은 열 때 안에 든 코드가 실행될 수 있다. 다른 곳에서 받은 파일은 쓰지 말고, 아래 명령의 결과가 같은지 확인한 뒤 사용한다.
+    ```powershell
+    (Get-FileHash models\helmet.pt).Hash
+    ```
+    `7863BE4700DCF831579D610BB3FE3668FB29FB22AB17CA027B55E94B88BFFF7A`
+  - 이 모델도 자주 틀린다. 무엇을 잘 찾고 무엇을 놓치는지는 2-3, 2-4단계에서 직접 확인한다.
+  - **다른 모델로 바꾸고 싶다면:** 멘토와 먼저 상의한다. 공개 안전모 모델 중에는 YOLOv5 형식이 많은데, 이 형식은 `ultralytics` 패키지의 `YOLO("helmet.pt")`로 열리지 않는다(YOLOv8 이후 형식이어야 한다). 라이선스를 확인하고, 미착용 사진 몇 장을 직접 넣어 잘 찾는지도 본다.
 - `photos/test/`: 작업자 사진 20장 이상. 안전모 착용·미착용을 섞는다. 공개 이미지나 멘토가 준 사진만 쓰고, 출처를 `photos/test/SOURCES.md`에 적는다.
   - **사진 사용 주의:** 사진에는 찍은 사람의 저작권과 찍힌 사람의 초상권이 있다.
     - 재사용이 허용된 이미지(CC0, 퍼블릭 도메인 등)를 우선 쓰고, `SOURCES.md`에 사진마다 출처 주소와 라이선스를 함께 적는다.
