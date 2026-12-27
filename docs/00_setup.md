@@ -77,7 +77,7 @@ Webots 컨트롤러는 기본적으로 시스템 Python을 쓴다. 3주차에 �
 - 경로에 한글이나 공백이 있으면 Webots가 인식하지 못할 수 있다. 컨트롤러가 실행되지 않으면 멘토와 상의한다.
 
 **완료 확인**
-- [ ] Preferences에 `.venv` 안의 `python.exe` 경로가 들어가 있다.
+- [ ] Preferences에 `.venv` 안의 `python.exe` 경로가 들어가 있다. **Preferences 창을 닫았다가 다시 열어도** 그대로 남아 있다(`python`으로 되어 있으면 저장되지 않은 것이다).
 
 ---
 
